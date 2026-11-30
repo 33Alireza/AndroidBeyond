@@ -1,11 +1,11 @@
-package com.example.androidbeyond.navigation
+package com.example.androidbeyond.core.navigation
 
 import androidx.compose.runtime.Composable
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.example.androidbeyond.view.DetailScreen
-import com.example.androidbeyond.view.HomeScreen
+import com.example.androidbeyond.features.Detail.DetailScreen
+import com.example.androidbeyond.features.Home.HomeScreen
 
 @Composable
 fun AppNavigation() {

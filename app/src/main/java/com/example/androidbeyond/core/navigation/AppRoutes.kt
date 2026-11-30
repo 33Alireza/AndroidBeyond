@@ -1,4 +1,4 @@
-package com.example.androidbeyond.navigation
+package com.example.androidbeyond.core.navigation
 
 import kotlinx.serialization.Serializable
 

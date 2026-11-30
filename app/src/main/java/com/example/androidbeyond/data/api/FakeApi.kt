@@ -1,6 +1,6 @@
-package com.example.androidbeyond.data
+package com.example.androidbeyond.data.api
 
-import com.example.androidbeyond.model.Movie
+import com.example.androidbeyond.data.dto.Movie
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext

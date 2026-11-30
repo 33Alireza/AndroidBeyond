@@ -1,12 +1,9 @@
-package com.example.androidbeyond.viewmodel
+package com.example.androidbeyond.features.Home
 
-import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import androidx.navigation.toRoute
-import com.example.androidbeyond.data.FakeApi
-import com.example.androidbeyond.model.Movie
-import com.example.androidbeyond.navigation.Detail
+import com.example.androidbeyond.data.api.FakeApi
+import com.example.androidbeyond.data.dto.Movie
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -16,9 +13,9 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-class DetailViewModel(savedStateHandle: SavedStateHandle) : ViewModel() {
-    private val _movie = MutableStateFlow<Movie?>(null)
-    val movie = _movie.asStateFlow()
+class HomeViewModel : ViewModel() {
+    private val _movies = MutableStateFlow<List<Movie>?>(null)
+    val movies = _movies.asStateFlow()
 
     var isLoading = MutableStateFlow(false)
         private set
@@ -26,25 +23,23 @@ class DetailViewModel(savedStateHandle: SavedStateHandle) : ViewModel() {
     private val _event = MutableSharedFlow<String>()
     val event = _event.asSharedFlow()
 
-    private val savedId = savedStateHandle.toRoute<Detail>().id
-
     var job: Job? = null
 
     init {
-        getMovie()
+        getMovies()
     }
 
-    fun getMovie() {
+    fun getMovies() {
         job?.cancel()
         job = viewModelScope.launch {
             try {
                 isLoading.value = true
-                val movie = FakeApi.getMovie(savedId)
-                _movie.update { movie }
+                val movies = FakeApi.getMovies()
+                _movies.update { movies }
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                _event.emit(e.message ?: "loo!")
+                _event.emit(e.message ?: "boom!")
             } finally {
                 isLoading.value = false
             }
